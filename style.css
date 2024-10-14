@@ -1,0 +1,189 @@
+/* style.css */
+
+/* Estilo para a seção Hero */
+.hero-section {
+  background-image: url('https://ormuco.com/wp-content/uploads/2019/01/Ormuco-Designs-8.png');
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+}
+
+/* Estilo para os títulos */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Roboto', Arial, sans-serif;
+}
+
+/* Estilo personalizado para o texto */
+p {
+  font-family: 'Roboto', Arial, sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Estilo para as seções */
+section {
+  padding: 60px 0;
+}
+
+/* Estilo para o rodapé */
+footer {
+  background-color: #343a40;
+  color: #fff;
+}
+
+/* Estilo para os ícones sociais */
+section#contato img {
+  margin: 0 10px;
+  transition: transform 0.3s;
+}
+
+section#contato img:hover {
+  transform: scale(1.2);
+}
+
+/* Estilo para os botões */
+.btn-primary {
+  background-color: #3f1f5a;
+  border-color: #3f1f5a;
+}
+
+.btn-primary:hover {
+  background-color: #29153d;
+  border-color: #29153d;
+}
+/* Destaque para o projeto principal */
+#projetos .card.mb-4.shadow-lg {
+  border: none;
+  background-color: #91ff94;
+}
+
+#projetos .card.mb-4.shadow-lg .card-title {
+  font-size: 2rem;
+  color: #3f1f5a;
+}
+
+#projetos .card.mb-4.shadow-lg .card-text {
+  font-size: 1.1rem;
+}
+
+#projetos .card.mb-4.shadow-lg .btn-primary {
+  background-color: #3f1f5a;
+  border-color: #3f1f5a;
+}
+
+#projetos .card.mb-4.shadow-lg .btn-primary:hover {
+  background-color: #29153d;
+  border-color: #29153d;
+}
+
+/* Estilo para a imagem de perfil */
+.perfil-img {
+  max-width: 250px; /* Ajuste este valor conforme necessário */
+  width: 50%;
+  border-radius: 10px; /* Ajuste este valor conforme desejado */
+  height: auto;
+}
+
+/* Estilo para as imagens das cards */
+.card-img-top {
+  height: 200px; /* Definindo uma altura consistente para todas as imagens */
+  object-fit: cover; /* Garante que a imagem seja cortada proporcionalmente e se encaixe no espaço */
+}
+
+/* Estilo para a linha (row) que contém as cards */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.col-md-4 {
+  display: flex;
+  align-items: stretch;
+}
+
+.card {
+  min-height: 450px; /* Altura mínima para as cards, para garantir alinhamento */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Seção de Contato */
+#contato .container {
+  max-width: 100%; /* Garante que o container ocupe toda a largura possível */
+  padding: 0; /* Remove qualquer padding extra */
+}
+
+#contato .row {
+  margin: 0; /* Remove as margens horizontais para garantir que todo o conteúdo encoste nas bordas */
+}
+
+#contato .form-control {
+  background-color: #333; /* Ajuste para um fundo mais escuro, se necessário */
+  color: #fff;
+}
+
+#contato .btn-primary {
+  background-color: #6f42c1; /* Ajuste da cor para combinar com o tema */
+  border: none;
+}
+
+#contato .btn-primary:hover {
+  background-color: #563d7c; /* Ajuste da cor do botão ao passar o mouse */
+}
+
+/* Espaçamento dos ícones das redes sociais */
+.d-flex.gap-3 a {
+  transition: transform 0.3s;
+}
+
+.d-flex.gap-3 a:hover {
+  transform: scale(1.1); /* Aumenta um pouco o tamanho ao passar o mouse para dar destaque */
+}
+/* Estilo para a seção "Almas da Floresta" */
+#almasdafloresta {
+  background-color: #004d00; /* Fundo verde escuro para combinar com o tema da floresta */
+  color: #f8f9fa; /* Texto em cor clara para contraste */
+  padding: 60px 0; /* Mais espaçamento para deixar a seção mais equilibrada */
+}
+
+/* Estilo para a logo do projeto */
+.logo-projeto {
+  max-width: 80%; /* Limita o tamanho da logo para não ocupar muito espaço */
+  height: auto;
+  border-radius: 10px; /* Cantos levemente arredondados para um visual mais agradável */
+}
+
+/* Estilo para o título do projeto */
+.titulo-projeto {
+  font-family: 'Roboto', sans-serif; /* Fonte mais elegante e legível */
+  font-weight: 700; /* Título em negrito para destaque */
+  color: #ffdd57; /* Cor amarela para dar contraste e chamar atenção */
+  font-size: 2rem; /* Tamanho do título */
+}
+
+/* Estilo para a descrição do projeto */
+.descricao-projeto {
+  font-family: 'Roboto', sans-serif; /* Fonte legível e consistente */
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: #ffffff; /* Texto branco para legibilidade */
+}
+
+/* Estilo para o botão */
+.btn-primary {
+  background-color: #6f42c1; /* Tom roxo para destacar o botão */
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #563d7c; /* Efeito de hover mais escuro */
+}
+
+/* Estilo para a coluna da logo para centralizar */
+#almasdafloresta .col-md-6.text-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
