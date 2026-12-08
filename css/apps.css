@@ -551,7 +551,8 @@
 .thm-prev .tp-b{left:18px;top:30px;right:18px;height:36px;background:var(--face);box-shadow:-2px 0 0 var(--frame),2px 0 0 var(--frame),0 2px 0 var(--frame)}
 .thm-prev .tp-k{left:0;right:0;bottom:0;height:16px;background:var(--task)}
 .thm-prev .tp-k u{position:absolute;left:0;top:0;bottom:0;width:32px;background:linear-gradient(#6fd16f 0 40%,#2d8f2d 40%)}
-.wpc canvas{display:block;width:100%;height:auto;aspect-ratio:80/48;image-rendering:pixelated}
+.wpc .wpc-prev{display:block;width:100%;aspect-ratio:80/48;background:#3a6ea5 center/cover no-repeat}
+.wpc .wpc-prev[data-kind=xp]{background-image:url(../assets/img/wallpaper.webp)}
 .dp .group{margin-bottom:14px}
 
 /* ---------- About JoãoOS ---------- */

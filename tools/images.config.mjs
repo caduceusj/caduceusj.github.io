@@ -41,3 +41,5 @@ export const pixelPortraits = [
   { out: 'me-32.png', src: 'Eu.jpg', crop: portrait.crop, size: 32, colors: 40, brightness: 1.15 },
   { out: 'malleus-24.png', src: 'malleusmale.png', crop: { left: 521, top: 60, width: 430, height: 430 }, size: 24, colors: 24, bg: '#6d0d2a' },
 ];
+// Desktop wallpaper: one static photo (Windows XP "Bliss"), re-encoded as a WebP of this width.
+export const wallpaper = { src: 'Bliss.webp', width: 1600, quality: 72 };

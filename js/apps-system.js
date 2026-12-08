@@ -180,7 +180,7 @@
 
   // ====================================================================== Display Properties
   const THEMES = [['blue', 'dp.t.blue'], ['olive', 'dp.t.olive'], ['silver', 'dp.t.silver']];
-  const WALLS = [['auto', 'dp.w.auto'], ['day', 'dp.w.day'], ['sunset', 'dp.w.sunset'], ['night', 'dp.w.night'], ['plain', 'dp.w.plain']];
+  const WALLS = [['xp', 'dp.w.xp'], ['plain', 'dp.w.plain']];
   function dispHTML(w) {
     const s = w.data.dp || (w.data.dp = { tab: 'themes' });
     const cur = document.documentElement.getAttribute('data-theme') || 'blue', wall = JOS.wallpaper.current();
@@ -189,7 +189,7 @@
     if (s.tab === 'themes') {
       body = '<p class="dp-hint">' + esc(t('dp.themes.h')) + '</p><div class="dp-grid">' + THEMES.map((x) => '<button type="button" class="thm" data-pick-theme="' + x[0] + '" aria-pressed="' + (cur === x[0] ? 'true' : 'false') + '"><span class="thm-prev" data-theme="' + x[0] + '"><i class="tp-t"><b></b></i><i class="tp-b"></i><i class="tp-k"><u></u></i></span><span class="thm-n">' + esc(t(x[1])) + '</span></button>').join('') + '</div>';
     } else if (s.tab === 'wall') {
-      body = '<p class="dp-hint">' + esc(t('dp.wall.h')) + '</p><div class="dp-grid">' + WALLS.map((x) => '<button type="button" class="wpc" data-pick-wall="' + x[0] + '" aria-pressed="' + (wall === x[0] ? 'true' : 'false') + '"><canvas data-kind="' + x[0] + '" width="80" height="48" aria-hidden="true"></canvas><span class="thm-n">' + esc(t(x[1])) + '</span></button>').join('') + '</div>';
+      body = '<p class="dp-hint">' + esc(t('dp.wall.h')) + '</p><div class="dp-grid">' + WALLS.map((x) => '<button type="button" class="wpc" data-pick-wall="' + x[0] + '" aria-pressed="' + (wall === x[0] ? 'true' : 'false') + '"><span class="wpc-prev" data-kind="' + x[0] + '" aria-hidden="true"></span><span class="thm-n">' + esc(t(x[1])) + '</span></button>').join('') + '</div>';
     } else {
       body = '<fieldset class="group"><legend>' + esc(t('dp.lang')) + '</legend><label class="check"><input type="radio" name="dl" value="pt"' + (JOS.lang === 'pt' ? ' checked' : '') + '> Português (Brasil)</label><br><label class="check"><input type="radio" name="dl" value="en"' + (JOS.lang === 'en' ? ' checked' : '') + '> English</label></fieldset>'
         + '<fieldset class="group"><legend>' + esc(t('dp.misc')) + '</legend><label class="check"><input type="checkbox" id="dp-snd"' + (JOS.sfx.enabled() ? ' checked' : '') + '> ' + esc(t('dp.sound')) + '</label><br><label class="check"><input type="checkbox" id="dp-mot"' + (JOS.store.get('motion', 'on') === 'off' ? ' checked' : '') + '> ' + esc(t('dp.motion')) + '</label></fieldset>'
@@ -205,7 +205,6 @@
     mount(w) {
       const s = w.data.dp;
       w.$('.tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) { s.tab = b.dataset.tab; w.refresh(); } });
-      JOS.$$('canvas[data-kind]', w.el).forEach((cv) => JOS.wallpaper.draw(cv, JOS.wallpaper.resolve(cv.dataset.kind), 80, 48));
       w.$('.dp-body').addEventListener('click', (e) => {
         const th = e.target.closest('[data-pick-theme]'), wl = e.target.closest('[data-pick-wall]');
         if (th) { JOS.setTheme(th.dataset.pickTheme); w.$$('.thm').forEach((b) => b.setAttribute('aria-pressed', b === th ? 'true' : 'false')); }

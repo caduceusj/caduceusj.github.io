@@ -98,6 +98,6 @@ tools/                scripts de build de assets (opcionais) e os ícones-fonte 
 
 JoãoOS XP is my portfolio rendered as a pixel-art Windows XP desktop: profile card with an RPG-style character
 sheet, a projects explorer with galleries, a Steam-style page for *Malleus Maleficarum*, a printable bilingual
-resume, a contact composer (with vCard download), terminal, themes and procedural wallpapers. It is plain
+resume, a contact composer (with vCard download), terminal, themes and the Windows XP wallpaper. It is plain
 HTML/CSS/JS with no build step and no third-party requests; assets are pre-optimized (WebP, pixel fonts, a trimmed
 icon sprite) and the site scores 100/100/100/100 on Lighthouse. Content lives in `js/data.js` (bilingual `{pt, en}` fields).
