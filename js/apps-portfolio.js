@@ -12,6 +12,8 @@
   const media = (id) => (window.MEDIA && window.MEDIA.projects && window.MEDIA.projects[id]) || null;
   const ext = (href, cls, inner, extra) => '<a class="' + cls + '" href="' + href + '" target="_blank" rel="noopener noreferrer"' + (extra || '') + '>' + inner + '</a>';
   const kindLabel = (p) => t('ex.kind.' + p.kind);
+  // Button wording for a project's page: itch.io gets the itch label, any other host a generic "open".
+  JOS.playLabel = (p) => (/itch\.io/.test(p.url || '') ? { icon: 'itch', text: t('pv.play') } : { icon: 'globe', text: t('pv.open') });
   const typeIco = { game: 'controller', serious: 'user_suit', xr: 'webcam', music: 'music' };
 
   // ====================================================================== Projects explorer
@@ -66,7 +68,7 @@
     return '<div class="xg xg-' + s.view + '">' + list.map((p) => itemHTML(p, s.view, s.sel === p.id)).join('') + '</div>';
   }
   function detailHTML(p) {
-    const links = (p.steam ? ext(p.steam, 'btn sm steam', gl('steam', '') + ' Steam') : '') + (p.url ? ext(p.url, 'btn sm', gl(p.kind === 'music' ? 'ytmusic' : 'itch', '') + ' ' + esc(p.kind === 'music' ? t('ex.listen') : t('ex.play'))) : '');
+    const links = (p.steam ? ext(p.steam, 'btn sm steam', gl('steam', '') + ' Steam') : '') + (p.url ? ext(p.url, 'btn sm', gl(p.kind === 'music' ? 'ytmusic' : JOS.playLabel(p).icon, '') + ' ' + esc(p.kind === 'music' ? t('ex.listen') : JOS.playLabel(p).text)) : '');
     return '<div class="xd"><div class="xd-img">' + JOS.cover(p, 'thumb', { alt: p.title }) + '</div><h3>' + esc(p.title) + '</h3><p class="xd-desc">' + esc(L(p.desc)) + '</p>'
       + '<dl class="xd-dl"><dt>' + esc(t('ex.engine')) + '</dt><dd>' + esc(JOS.engineLabel(p)) + '</dd><dt>' + esc(t('ex.type')) + '</dt><dd>' + esc(kindLabel(p)) + '</dd>'
       + (p.role ? '<dt>' + esc(t('ex.role')) + '</dt><dd>' + esc(L(p.role)) + '</dd>' : '') + (p.award ? '<dt>' + esc(t('ex.award')) + '</dt><dd>' + esc(L(p.award)) + '</dd>' : '') + '</dl>'
@@ -208,7 +210,7 @@
       const imgs = imagesOf(p);
       const chips = (p.eng.length ? '<span class="chip blue">' + esc(JOS.engineLabel(p)) + '</span>' : '') + '<span class="chip">' + esc(kindLabel(p)) + '</span>' + (p.featured ? '<span class="chip gold">' + gl('star', 'gl-12') + ' ' + esc(t('ex.c.featured')) + '</span>' : '') + (p.tags || []).map((x) => '<span class="chip">' + esc(L(x)) + '</span>').join('');
       const links = (p.steam ? ext(p.steam, 'btn steam', gl('steam', '') + ' <span>' + esc(t('pv.steam')) + '</span>') : '')
-        + (p.url ? ext(p.url, 'btn green', gl(p.kind === 'music' ? 'ytmusic' : 'itch', '') + ' <span>' + esc(p.kind === 'music' ? t('ex.listen') : t('pv.play')) + '</span>') : '<span class="chip red">' + esc(t('pv.private')) + '</span>');
+        + (p.url ? ext(p.url, 'btn green', gl(p.kind === 'music' ? 'ytmusic' : JOS.playLabel(p).icon, '') + ' <span>' + esc(p.kind === 'music' ? t('ex.listen') : JOS.playLabel(p).text) + '</span>') : '<span class="chip red">' + esc(t('pv.private')) + '</span>');
       const pr = D().projects, i = pr.findIndex((x) => x.id === p.id);
       return '<div class="pv" tabindex="0"><div class="pv-stage"><div class="pv-img"></div>'
         + (imgs.length > 1 ? '<div class="pv-strip">' + imgs.map((im, k) => '<button type="button" data-act="pv-thumb" data-i="' + k + '" aria-label="' + esc(t('pv.shot', { n: k + 1 })) + '"><img class="' + (im.pixel ? 'px' : '') + '" src="' + (im.thumb || im.src) + '" alt="" loading="lazy"></button>').join('') + '</div>' : '')

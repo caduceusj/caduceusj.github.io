@@ -91,7 +91,13 @@
       + '<article class="feat"><div class="feat-img">' + JOS.cover(m, 'thumb', { eager: true }) + '<span class="ribbon">' + gl('star', 'gl-12') + ' ' + esc(t('feat.steam')) + '</span></div>'
       + '<div class="feat-info"><h3>' + esc(m.title) + '</h3><p>' + esc(L(m.desc)) + ' ' + esc(L(m.award)) + '.</p>'
       + '<div class="feat-btns">' + ext(links.steam, 'btn steam sm', JOS.gl('steam', '') + ' ' + esc(t('feat.view'))) + '<button type="button" class="btn sm" data-act="open-app" data-app="malleus">' + esc(t('feat.details')) + '</button></div></div></article>'
-      + '<h3 class="sec">' + esc(t('wel.more')) + '</h3><div class="hl">' + d.projects.filter((p) => p.featured && p.id !== 'malleusgame').slice(0, 4).map((p) => '<button type="button" class="hl-i" data-act="proj-open" data-id="' + p.id + '" title="' + esc(L(p.desc)) + '"><span class="hl-img">' + JOS.cover(p, 'thumb', { alt: '' }) + '</span><b>' + esc(p.title) + '</b><small>' + esc(JOS.engineLabel(p)) + '</small></button>').join('') + '</div>'
+      + d.projects.filter((p) => p.featured && p.id !== 'malleusgame').map((p) => {
+        const pl = JOS.playLabel(p);
+        return '<article class="feat"><div class="feat-img">' + JOS.cover(p, 'thumb', { alt: '' }) + '<span class="ribbon">' + gl('star', 'gl-12') + ' ' + esc(t('feat.featured')) + '</span></div>'
+          + '<div class="feat-info"><h3>' + esc(p.title) + '</h3>' + (L(p.desc) ? '<p>' + esc(L(p.desc)) + '</p>' : '')
+          + '<div class="feat-btns">' + (p.url ? ext(p.url, 'btn green sm', gl(pl.icon, '') + ' ' + esc(pl.text)) : '')
+          + '<button type="button" class="btn sm" data-act="proj-open" data-id="' + p.id + '">' + esc(t('feat.details')) + '</button></div></div></article>';
+      }).join('')
       + '<h3 class="sec">' + esc(t('wel.explore')) + '</h3><div class="quick">' + quick + '</div>'
       + '<h3 class="sec">' + esc(t('wel.now')) + '</h3><ul class="nowlist">' + nowList + '</ul>'
       + '</section></div>';
@@ -315,7 +321,7 @@
       const title = L(a.title);
       return '<li><b>' + esc(title) + '</b>' + (a.year && title.indexOf(a.year) < 0 ? ' (' + a.year + ')' : '') + (a.kind !== 'bronze' ? ' — ' + esc(L(a.text)) : '') + '</li>';
     }).join('');
-    const projects = d.projects.filter((p) => p.featured).map((p) => '<li><b>' + esc(p.title) + '</b> (' + esc(JOS.engineLabel(p)) + ') — ' + esc(L(p.desc)) + (p.role ? ' [' + esc(L(p.role)) + ']' : '') + '</li>').join('');
+    const projects = d.projects.filter((p) => p.featured).map((p) => '<li><b>' + esc(p.title) + '</b>' + (p.eng.length ? ' (' + esc(JOS.engineLabel(p)) + ')' : '') + (L(p.desc) ? ' — ' + esc(L(p.desc)) : '') + (p.role ? ' [' + esc(L(p.role)) + ']' : '') + '</li>').join('');
     const groups = { dev: t('cv.dev'), design: t('cv.design'), xr: t('cv.xr'), prod: t('cv.prod') };
     const skills = Object.keys(groups).map((g) => '<div><b>' + esc(groups[g]) + ':</b> ' + esc(d.skills.filter((s) => s.cat === g).map((s) => L(s.name)).join(', ')) + '</div>').join('');
     return '<article class="paper sel">'
