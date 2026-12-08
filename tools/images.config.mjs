@@ -26,6 +26,7 @@ export const projects = [
   { id: 'separatio', src: 'VRGameGodot.png', shots: ['Separatio.png'] },
   { id: 'handtracking', src: 'FingerCounting.png' },
   { id: 'songs', src: 'MySongs(hobby).png' },
+  { id: 'chamber', src: 'ChamberOfReflections.png' },
 ];
 
 export const sizes = { thumb: 400, large: 1100, shotThumb: 200 };

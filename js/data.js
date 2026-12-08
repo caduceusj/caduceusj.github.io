@@ -127,6 +127,8 @@
       desc: L('Floresça uma nova esperança.', 'Bloom a new hope.'), url: 'https://caduceusj.itch.io/germinarium' },
     { id: 'homesick', title: 'Home Sick', eng: ['Godot'], kind: 'game',
       desc: L('Jogo desenvolvido em 48h para a PONG game jam.', 'Game made in 48 hours for the PONG game jam.'), url: 'https://caduceusj.itch.io/home-sick', tags: ['Game Jam', '48h'] },
+    { id: 'chamber', title: 'Chamber of Reflections', eng: [], kind: 'game',
+      desc: L('', ''), url: LINKS.itch },
     { id: 'picc', title: 'PICC Line Training', eng: ['Unity', 'Godot'], kind: 'serious', featured: true,
       desc: L('Simulação de treinamento médico para cateter PICC em neonatos.', 'Medical training simulation for PICC line in neonates.'), url: null,
       role: L('Desenvolvedor de Serious Games — UFRN', 'Serious Games Developer — UFRN'), tags: ['Serious Game', L('Saúde', 'Healthcare')] },

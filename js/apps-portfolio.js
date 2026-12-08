@@ -206,14 +206,14 @@
     render(w) {
       const p = JOS.project(w.params.key); if (!p) return '<p class="xv-empty">404</p>';
       const imgs = imagesOf(p);
-      const chips = '<span class="chip blue">' + esc(JOS.engineLabel(p)) + '</span><span class="chip">' + esc(kindLabel(p)) + '</span>' + (p.featured ? '<span class="chip gold">' + gl('star', 'gl-12') + ' ' + esc(t('ex.c.featured')) + '</span>' : '') + (p.tags || []).map((x) => '<span class="chip">' + esc(L(x)) + '</span>').join('');
+      const chips = (p.eng.length ? '<span class="chip blue">' + esc(JOS.engineLabel(p)) + '</span>' : '') + '<span class="chip">' + esc(kindLabel(p)) + '</span>' + (p.featured ? '<span class="chip gold">' + gl('star', 'gl-12') + ' ' + esc(t('ex.c.featured')) + '</span>' : '') + (p.tags || []).map((x) => '<span class="chip">' + esc(L(x)) + '</span>').join('');
       const links = (p.steam ? ext(p.steam, 'btn steam', gl('steam', '') + ' <span>' + esc(t('pv.steam')) + '</span>') : '')
         + (p.url ? ext(p.url, 'btn green', gl(p.kind === 'music' ? 'ytmusic' : 'itch', '') + ' <span>' + esc(p.kind === 'music' ? t('ex.listen') : t('pv.play')) + '</span>') : '<span class="chip red">' + esc(t('pv.private')) + '</span>');
       const pr = D().projects, i = pr.findIndex((x) => x.id === p.id);
       return '<div class="pv" tabindex="0"><div class="pv-stage"><div class="pv-img"></div>'
         + (imgs.length > 1 ? '<div class="pv-strip">' + imgs.map((im, k) => '<button type="button" data-act="pv-thumb" data-i="' + k + '" aria-label="' + esc(t('pv.shot', { n: k + 1 })) + '"><img class="' + (im.pixel ? 'px' : '') + '" src="' + (im.thumb || im.src) + '" alt="" loading="lazy"></button>').join('') + '</div>' : '')
         + '</div><aside class="pv-info sel"><h2>' + esc(p.title) + '</h2><p class="pv-tag">' + esc(L(p.desc)) + '</p><div class="chips">' + chips + '</div>'
-        + '<dl class="pv-meta">' + (p.role ? '<dt>' + esc(t('ex.role')) + '</dt><dd>' + esc(L(p.role)) + '</dd>' : '') + (p.award ? '<dt>' + esc(t('ex.award')) + '</dt><dd>' + ico('award_star_gold_1') + ' ' + esc(L(p.award)) + '</dd>' : '') + '<dt>' + esc(t('ex.engine')) + '</dt><dd>' + esc(JOS.engineLabel(p)) + '</dd></dl>'
+        + '<dl class="pv-meta">' + (p.role ? '<dt>' + esc(t('ex.role')) + '</dt><dd>' + esc(L(p.role)) + '</dd>' : '') + (p.award ? '<dt>' + esc(t('ex.award')) + '</dt><dd>' + ico('award_star_gold_1') + ' ' + esc(L(p.award)) + '</dd>' : '') + (p.eng.length ? '<dt>' + esc(t('ex.engine')) + '</dt><dd>' + esc(JOS.engineLabel(p)) + '</dd>' : '') + '</dl>'
         + '<div class="pv-btns">' + links + '<button type="button" class="btn" data-act="pv-copy">' + ico('link') + ' <span>' + esc(t('pv.copy')) + '</span></button></div>'
         + '<div class="pv-pn"><button type="button" class="btn sm" data-act="pv-proj" data-d="-1">' + gl('chevron-left') + ' ' + esc(t('pv.prev')) + '</button><span>' + (i + 1) + ' / ' + pr.length + '</span><button type="button" class="btn sm" data-act="pv-proj" data-d="1">' + esc(t('pv.next')) + ' ' + gl('chevron-right') + '</button></div></aside></div>';
     },
