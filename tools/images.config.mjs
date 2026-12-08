@@ -34,7 +34,7 @@ export const sizes = { thumb: 400, large: 1100, shotThumb: 200 };
 // Portrait used by the Welcome / Resume windows + pixel portraits for login / desktop icon.
 export const portrait = {
   src: 'Eu.jpg',
-  crop: { left: 197, top: 460, width: 850, height: 850 }, // square around the face (upright image)
+  crop: { left: 197, top: 390, width: 850, height: 850 }, // square around the face (upright image)
 };
 export const pixelPortraits = [
   { out: 'me-24.png', src: 'Eu.jpg', crop: portrait.crop, size: 24, colors: 32, brightness: 1.15 },
