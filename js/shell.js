@@ -24,6 +24,8 @@
     display: { glyph: 'monitor', color: '#3a7bd5' },
     aboutos: { glyph: 'laptop', color: '#5a6a85' },
   };
+  // Core apps on the desktop; everything else stays one click away in the Start menu.
+  const DESKTOP = ['welcome', 'projects', 'malleus', 'resume', 'experience', 'contact'];
   function bigIcon(app) {
     const b = app.big || (TILES[app.id] && { tile: TILES[app.id] });
     if (b && b.img) return '<img class="px" src="' + b.img + '" width="' + b.w + '" height="' + b.h + '" alt="">';
@@ -31,7 +33,7 @@
     return ico((b && b.ico) || app.ico, 3);
   }
   function renderIcons() {
-    const apps = JOS.apps.list.filter((a) => a.desk).sort((a, b) => a.desk - b.desk);
+    const apps = JOS.apps.list.filter((a) => DESKTOP.includes(a.id)).sort((a, b) => a.desk - b.desk);
     $('#icons').innerHTML = apps.map((a) =>
       '<button type="button" class="dicon" data-act="open-app" data-app="' + a.id + '"><span class="dv">' + bigIcon(a) + '</span><span class="dl">' + esc(L(a.label)) + '</span></button>'
     ).join('');
