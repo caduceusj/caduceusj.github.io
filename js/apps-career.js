@@ -17,7 +17,7 @@
     const tabs = KINDS.map((k) => '<button type="button" role="tab" class="tab" data-k="' + k + '" aria-selected="' + (s.k === k ? 'true' : 'false') + '">' + esc(t('exp.' + k)) + ' <span class="tab-n">' + d.jobs.filter((j) => k === 'all' || j.kind === k).length + '</span></button>').join('');
     const items = list.map((j) => '<article class="job"><span class="job-dot" aria-hidden="true"></span><div class="job-card"><div class="job-h">' + ico(j.ico, 2)
       + '<div class="job-t"><h3>' + esc(L(j.title)) + '</h3><div class="job-org">' + esc(j.org) + '</div></div>'
-      + '<div class="job-p"><span class="chip blue">' + esc(L(j.period)) + '</span>' + (j.current ? '<span class="chip green">' + esc(t('exp.now')) + '</span>' : '') + '</div></div><p>' + esc(L(j.text)) + '</p></div></article>').join('');
+      + '<div class="job-p"><span class="chip blue">' + esc(L(j.period)) + '</span>' + '</div></div><p>' + esc(L(j.text)) + '</p></div></article>').join('');
     return '<div class="exp"><div class="tabs" role="tablist" aria-label="' + esc(t('exp.filter')) + '">' + tabs + '</div>'
       + '<div class="exp-scroll sel"><div class="exp-top"><span><b>' + d.jobs.length + '</b> ' + esc(t('exp.positions')) + ' · ' + esc(t('exp.since', { y: d.me.since })) + '</span><span class="exp-btns"><button type="button" class="btn sm" data-act="open-app" data-app="resume">' + ico('page_white_acrobat') + ' ' + esc(t('qa.resume')) + '</button>'
       + ext(d.links.linkedin, 'btn sm linkedin', gl('linkedin') + ' LinkedIn') + '</span></div><div class="timeline">' + items + '</div></div></div>';
@@ -35,7 +35,7 @@
   // ====================================================================== Education & Research
   function eduHTML() {
     const d = D();
-    const edu = d.education.map((e) => '<div class="edu-card">' + ico(e.ico, 2) + '<div><h4>' + esc(L(e.title)) + '</h4><div class="edu-org">' + esc(e.org) + '</div><div class="edu-per"><span class="chip">' + esc(L(e.period)) + '</span>' + (e.current ? '<span class="chip green">' + esc(t('exp.now')) + '</span>' : '') + '</div></div></div>').join('');
+    const edu = d.education.map((e) => '<div class="edu-card">' + ico(e.ico, 2) + '<div><h4>' + esc(L(e.title)) + '</h4><div class="edu-org">' + esc(e.org) + '</div><div class="edu-per"><span class="chip">' + esc(L(e.period)) + '</span></div></div></div>').join('');
     const res = d.research.map((r) => '<article class="paper-card"><div class="paper-t"><span class="chip gold">' + esc(L(r.type)) + '</span><span class="chip blue">' + esc(r.venue) + '</span></div><h4>“' + esc(r.title) + '”</h4>'
       + (r.by ? '<p class="paper-by">' + esc(r.by) + '</p>' : '') + (r.note ? '<p class="paper-n">' + gl('check', 'gl-12') + ' ' + esc(L(r.note)) + '</p>' : '') + '</article>').join('');
     return '<div class="edu sel"><section><h3>' + gl('university') + ' ' + esc(t('edu.academic')) + '</h3><div class="edu-grid">' + edu + '</div></section>'

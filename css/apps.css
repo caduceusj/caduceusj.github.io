@@ -36,9 +36,9 @@
   padding:20px 16px 16px;
   color:var(--side-ink);
   background:linear-gradient(var(--side-a) 0 36%,var(--side-b) 36%);
+  background:linear-gradient(color-mix(in srgb,var(--side-a) 60%,#0b2a7a) 0 36%,color-mix(in srgb,var(--side-b) 60%,#0b2a7a) 36%);
   overflow:hidden
 }
-.wel-card::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(rgba(255,255,255,.08) 0 25%,transparent 0 50%) 0 0/4px 4px;pointer-events:none}
 .wel-card>*{position:relative}
 .wel-photo{position:relative;width:168px;height:168px;flex:none;border:4px solid #fff;background:#fff;box-shadow:4px 4px 0 rgba(0,20,100,.4)}
 .wel-photo img,.wel-photo canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -47,9 +47,9 @@
 .wel-typed{min-height:22px;font:400 18px/1.25 var(--font-ui);color:#fff3b0;text-shadow:1px 0 0 currentColor,2px 2px 0 rgba(0,20,100,.5);text-align:center}
 .caret{display:inline-block;width:8px;height:15px;margin-left:3px;background:#fff3b0;vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.sheet{width:100%;margin-top:4px;padding:8px 10px;background:rgba(0,20,100,.3);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
-.sheet>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px;padding:2px 0;font-size:15px;line-height:1.25}
-.sheet dt{padding-top:2px;color:#c3d6ff;text-transform:uppercase;font-size:13px;letter-spacing:1px}
+.sheet{width:100%;margin-top:6px}
+.sheet>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.25);font-size:15px;line-height:1.3}
+.sheet dt{padding-top:2px;color:#fff;text-transform:uppercase;font-size:14px;letter-spacing:.5px}
 .sheet dd{margin:0;color:#fff;overflow-wrap:anywhere}
 .sheet a{color:#fff3b0}
 .sheet b{font:400 12px var(--font-px);color:#fff3b0;text-shadow:none}
@@ -59,6 +59,8 @@
 .soc{display:block}.soc:hover .tile{transform:translateY(-3px)}.soc .tile{transition:transform .1s steps(2)}
 .wel-main{min-width:0;display:flex;flex-direction:column;gap:14px;padding:18px 20px 22px;background:#fff}
 .wel-bio{font-size:18px;line-height:1.38}
+/* Readable body copy: paragraphs inside windows use the plain text face; pixel fonts stay on titles, labels and buttons. */
+:where(.win) p{font-family:var(--font-text);font-size:15px;line-height:1.55;text-shadow:none}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .stat{
   padding:8px 4px 7px;
