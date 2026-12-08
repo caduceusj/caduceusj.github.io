@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { projects, sizes, portrait, pixelPortraits } from './images.config.mjs';
+import { projects, sizes, portrait, pixelPortraits, wallpaper } from './images.config.mjs';
 import { hasExif } from './strip-exif.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -70,6 +70,14 @@ for (const p of projects) {
   manifest.me = { w: info.width, h: info.height };
   totalIn += kb(path.join(ASSETS, portrait.src)); totalOut += kb(f);
   console.log(`me-320.webp   ${kb(f).toFixed(0)} KB`);
+}
+
+// Desktop wallpaper: one static WebP, fetched only once the desktop is shown.
+{
+  const f = path.join(OUT, 'wallpaper.webp');
+  const info = await open(wallpaper.src).then((img) => img.resize({ width: wallpaper.width, withoutEnlargement: true, kernel: 'lanczos3' }).webp({ quality: wallpaper.quality, effort: 6 }).toFile(f));
+  totalIn += kb(path.join(ASSETS, wallpaper.src)); totalOut += kb(f);
+  console.log(`wallpaper.webp ${kb(f).toFixed(0)} KB (${info.width}x${info.height})`);
 }
 
 // Pixel portraits (palette PNGs, shown with image-rendering: pixelated).

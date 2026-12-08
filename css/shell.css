@@ -44,10 +44,7 @@
 
 /* ---------- Desktop ---------- */
 #desktop{position:fixed;left:0;right:0;top:0;bottom:var(--tb-h);overflow:hidden;background:#3a78d8;z-index:1}
-#wallpaper{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;z-index:0}
-#clouds{position:absolute;left:0;top:0;z-index:0;image-rendering:pixelated;pointer-events:none;animation:cloudDrift linear infinite}
-@keyframes cloudDrift{to{transform:translateX(-50%)}}
-[data-motion=off] #clouds{animation:none}
+#wallpaper{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
 #icons{
   position:absolute;
   inset:0;
