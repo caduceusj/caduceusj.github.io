@@ -34,11 +34,13 @@ export const sizes = { thumb: 400, large: 1100, shotThumb: 200 };
 // Portrait used by the Welcome / Resume windows + pixel portraits for login / desktop icon.
 export const portrait = {
   src: 'Eu.jpg',
-  crop: { left: 197, top: 390, width: 850, height: 850 }, // square around the face (upright image)
+  crop: { left: 60, top: 450, width: 1000, height: 1000 }, // head and shirt, like the GitHub avatar (upright image)
 };
+// Tighter square on the face for the pixel avatars, so the face still reads at 24-32px.
+const faceCrop = { left: 197, top: 390, width: 850, height: 850 };
 export const pixelPortraits = [
-  { out: 'me-24.png', src: 'Eu.jpg', crop: portrait.crop, size: 24, colors: 32, brightness: 1.15 },
-  { out: 'me-32.png', src: 'Eu.jpg', crop: portrait.crop, size: 32, colors: 40, brightness: 1.15 },
+  { out: 'me-24.png', src: 'Eu.jpg', crop: faceCrop, size: 24, colors: 32, brightness: 1.15 },
+  { out: 'me-32.png', src: 'Eu.jpg', crop: faceCrop, size: 32, colors: 40, brightness: 1.15 },
   { out: 'malleus-24.png', src: 'malleusmale.png', crop: { left: 521, top: 60, width: 430, height: 430 }, size: 24, colors: 24, bg: '#6d0d2a' },
 ];
 // Desktop wallpaper: one static photo (Windows XP "Bliss"), re-encoded as a WebP of this width.
