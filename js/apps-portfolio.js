@@ -210,7 +210,8 @@
       const imgs = imagesOf(p);
       const chips = (p.eng.length ? '<span class="chip blue">' + esc(JOS.engineLabel(p)) + '</span>' : '') + '<span class="chip">' + esc(kindLabel(p)) + '</span>' + (p.featured ? '<span class="chip gold">' + gl('star', 'gl-12') + ' ' + esc(t('ex.c.featured')) + '</span>' : '') + (p.tags || []).map((x) => '<span class="chip">' + esc(L(x)) + '</span>').join('');
       const links = (p.steam ? ext(p.steam, 'btn steam', gl('steam', '') + ' <span>' + esc(t('pv.steam')) + '</span>') : '')
-        + (p.url ? ext(p.url, 'btn green', gl(p.kind === 'music' ? 'ytmusic' : JOS.playLabel(p).icon, '') + ' <span>' + esc(p.kind === 'music' ? t('ex.listen') : JOS.playLabel(p).text) + '</span>') : '<span class="chip red">' + esc(t('pv.private')) + '</span>');
+        + (p.url ? ext(p.url, 'btn green', gl(p.kind === 'music' ? 'ytmusic' : JOS.playLabel(p).icon, '') + ' <span>' + esc(p.kind === 'music' ? t('ex.listen') : JOS.playLabel(p).text) + '</span>') : '<span class="chip red">' + esc(t('pv.private')) + '</span>')
+        + (p.news ? ext(p.news.url, 'btn', gl('trophy', '') + ' <span>' + esc(L(p.news.label)) + '</span>') : '');
       const pr = D().projects, i = pr.findIndex((x) => x.id === p.id);
       return '<div class="pv" tabindex="0"><div class="pv-stage"><div class="pv-img"></div>'
         + (imgs.length > 1 ? '<div class="pv-strip">' + imgs.map((im, k) => '<button type="button" data-act="pv-thumb" data-i="' + k + '" aria-label="' + esc(t('pv.shot', { n: k + 1 })) + '"><img class="' + (im.pixel ? 'px' : '') + '" src="' + (im.thumb || im.src) + '" alt="" loading="lazy"></button>').join('') + '</div>' : '')

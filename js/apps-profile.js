@@ -88,7 +88,7 @@
         : '<button type="button" class="btn sm" data-act="proj-open" data-id="' + p.id + '">';
       return '<article class="feat"><div class="feat-img">' + JOS.cover(p, 'thumb', { eager: !!p.main }) + '<span class="ribbon">' + gl('star', 'gl-12') + ' ' + esc(t(p.steam ? 'feat.steam' : 'feat.featured')) + '</span></div>'
         + '<div class="feat-info"><h3>' + esc(p.title) + '</h3>' + (desc ? '<p>' + desc + '</p>' : '')
-        + '<div class="feat-btns">' + primary + details + esc(t('feat.details')) + '</button></div></div></article>';
+        + '<div class="feat-btns">' + primary + details + esc(t('feat.details')) + '</button>' + (p.news ? ext(p.news.url, 'btn sm', gl('trophy', '') + ' ' + esc(L(p.news.label))) : '') + '</div></div></article>';
     };
     return '<div class="wel sel">'
       + '<aside class="wel-card">'
