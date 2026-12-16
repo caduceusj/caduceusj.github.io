@@ -55,7 +55,7 @@
       ['sheet.weapons', 'Godot · Unity'],
       ['sheet.spawn', esc(L(me.location))],
       ['sheet.langs', esc(L(me.languages))],
-      ['sheet.quest', '<a href="#malleus" data-act="open-app" data-app="malleus">Malleus Maleficarum</a>'],
+      ['sheet.quest', '<a href="#project/rodhand" data-act="proj-open" data-id="rodhand">Rod Hand</a>'],
     ].map((r) => '<div><dt>' + esc(t(r[0])) + '</dt><dd>' + r[1] + '</dd></div>').join('');
     const stats = [
       [JOS.gamesCount(), t('stat.games')],

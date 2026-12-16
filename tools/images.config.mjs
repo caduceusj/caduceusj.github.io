@@ -27,6 +27,7 @@ export const projects = [
   { id: 'handtracking', src: 'FingerCounting.png' },
   { id: 'songs', src: 'MySongs(hobby).png' },
   { id: 'chamber', src: 'ChamberOfReflections.png' },
+  { id: 'rodhand', src: 'RodHand.webp' },
 ];
 
 export const sizes = { thumb: 400, large: 1100, shotThumb: 200 };
