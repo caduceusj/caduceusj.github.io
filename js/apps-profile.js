@@ -46,13 +46,12 @@
   // ====================================================================== João.exe (welcome)
   function welcomeHTML() {
     const d = D(), me = d.me, links = d.links;
-    const m = JOS.project('malleusgame');
     const now = new Date(), frac = Math.round(((now - new Date(now.getFullYear(), 0, 1)) / (365 * 864e5)) * 100);
     const years = JOS.years();
     const sheet = [
       ['sheet.class', esc(L(me.headline))],
       ['sheet.level', '<b>' + years + '</b><span class="xpbar" title="' + esc(t('sheet.xp', { n: frac })) + '"><i style="width:' + frac + '%"></i></span>'],
-      ['sheet.guild', 'UFRN · AKCIT · Melted Peanut'],
+      ['sheet.guild', 'UFRN · AKCIT · Hairgression Studios'],
       ['sheet.weapons', 'Godot · Unity'],
       ['sheet.spawn', esc(L(me.location))],
       ['sheet.langs', esc(L(me.languages))],
@@ -77,6 +76,20 @@
       [links.itch, 'itch.io', { brand: 'itch', color: '#e8504f' }],
       [links.steam, 'Steam', { brand: 'steam', color: '#1b2838' }],
     ].map((s) => ext(s[0], 'soc', JOS.tile(Object.assign({ size: 'lg' }, s[2])), ' aria-label="' + s[1] + '" title="' + s[1] + '"')).join('');
+    // Hero = the project flagged main (Rod Hand); the other featured games follow as smaller cards.
+    const featured = d.projects.filter((p) => p.featured).sort((a, b) => (b.main ? 1 : 0) - (a.main ? 1 : 0));
+    const featCard = (p) => {
+      const pl = JOS.playLabel(p);
+      const desc = [L(p.desc), p.award ? L(p.award) + '.' : ''].filter(Boolean).map(esc).join(' ');
+      const primary = p.steam ? ext(p.steam, 'btn steam sm', gl('steam', '') + ' ' + esc(t('feat.view')))
+        : (p.url ? ext(p.url, 'btn green sm', gl(pl.icon, '') + ' ' + esc(pl.text)) : '');
+      const details = p.id === 'malleusgame'
+        ? '<button type="button" class="btn sm" data-act="open-app" data-app="malleus">'
+        : '<button type="button" class="btn sm" data-act="proj-open" data-id="' + p.id + '">';
+      return '<article class="feat"><div class="feat-img">' + JOS.cover(p, 'thumb', { eager: !!p.main }) + '<span class="ribbon">' + gl('star', 'gl-12') + ' ' + esc(t(p.steam ? 'feat.steam' : 'feat.featured')) + '</span></div>'
+        + '<div class="feat-info"><h3>' + esc(p.title) + '</h3>' + (desc ? '<p>' + desc + '</p>' : '')
+        + '<div class="feat-btns">' + primary + details + esc(t('feat.details')) + '</button></div></div></article>';
+    };
     return '<div class="wel sel">'
       + '<aside class="wel-card">'
       + '<div class="wel-photo"><img src="assets/img/me-320.webp" width="160" height="160" alt="' + esc(me.name) + '" fetchpriority="high"><canvas width="160" height="160" aria-hidden="true"></canvas></div>'
@@ -88,16 +101,7 @@
       + '<section class="wel-main">'
       + '<p class="wel-bio">' + esc(L(me.bio)) + '</p>'
       + '<div class="stats">' + stats + '</div>'
-      + '<article class="feat"><div class="feat-img">' + JOS.cover(m, 'thumb', { eager: true }) + '<span class="ribbon">' + gl('star', 'gl-12') + ' ' + esc(t('feat.steam')) + '</span></div>'
-      + '<div class="feat-info"><h3>' + esc(m.title) + '</h3><p>' + esc(L(m.desc)) + ' ' + esc(L(m.award)) + '.</p>'
-      + '<div class="feat-btns">' + ext(links.steam, 'btn steam sm', JOS.gl('steam', '') + ' ' + esc(t('feat.view'))) + '<button type="button" class="btn sm" data-act="open-app" data-app="malleus">' + esc(t('feat.details')) + '</button></div></div></article>'
-      + d.projects.filter((p) => p.featured && p.id !== 'malleusgame').map((p) => {
-        const pl = JOS.playLabel(p);
-        return '<article class="feat"><div class="feat-img">' + JOS.cover(p, 'thumb', { alt: '' }) + '<span class="ribbon">' + gl('star', 'gl-12') + ' ' + esc(t('feat.featured')) + '</span></div>'
-          + '<div class="feat-info"><h3>' + esc(p.title) + '</h3>' + (L(p.desc) ? '<p>' + esc(L(p.desc)) + '</p>' : '')
-          + '<div class="feat-btns">' + (p.url ? ext(p.url, 'btn green sm', gl(pl.icon, '') + ' ' + esc(pl.text)) : '')
-          + '<button type="button" class="btn sm" data-act="proj-open" data-id="' + p.id + '">' + esc(t('feat.details')) + '</button></div></div></article>';
-      }).join('')
+      + featured.map(featCard).join('')
       + '<h3 class="sec">' + esc(t('wel.explore')) + '</h3><div class="quick">' + quick + '</div>'
       + '<h3 class="sec">' + esc(t('wel.now')) + '</h3><ul class="nowlist">' + nowList + '</ul>'
       + '</section></div>';
@@ -165,7 +169,7 @@
       pt ? 'Olá! Eu sou o João Anisio, Game Designer e\nProgramador de Jogos apaixonado por transformar\nideias criativas em experiências divertidas e\nenvolventes.\n' : 'Hello! I\'m João Anisio, a Game Designer and\nGame Programmer passionate about turning\ncreative ideas into fun and engaging experiences.\n',
       pt ? 'Trabalho principalmente com Godot e Unity,\ndesenvolvendo projetos solo e em equipe.\nAdoro aprender coisas novas e estou sempre\naberto a desafios que me façam crescer.\n' : 'I work primarily with Godot and Unity,\ndeveloping both solo and collaborative projects.\nI love learning new things and I\'m always open\nto challenges that help me grow.\n',
       pt ? 'Atualmente eu sou:\n' : 'Currently I\'m:\n',
-      pt ? '  > Professor Substituto de Jogos Digitais (UFRN)\n  > Team Lead no AKCIT (EMBRAPII Tecnologias Imersivas)\n  > Programador de Jogos na Melted Peanut Studio\n  > Programador solo de Malleus Maleficarum (Steam)\n' : '  > Substitute Professor of Digital Games (UFRN)\n  > Team Lead at AKCIT (EMBRAPII Immersive Tech)\n  > Game Programmer at Melted Peanut Studio\n  > Solo Programmer on Malleus Maleficarum (Steam)\n',
+      pt ? '  > Professor Substituto de Jogos Digitais (UFRN)\n  > Team Lead no AKCIT (EMBRAPII Tecnologias Imersivas)\n  > Programador de Jogos na Hairgression Studios\n  > Programador solo de Malleus Maleficarum (Steam)\n' : '  > Substitute Professor of Digital Games (UFRN)\n  > Team Lead at AKCIT (EMBRAPII Immersive Tech)\n  > Game Programmer at Hairgression Studios\n  > Solo Programmer on Malleus Maleficarum (Steam)\n',
       pt ? 'Tenho experiência com VR, Projeção Mapeada\nusando sistemas CAVE no Unity e pesquisa\npublicada na IEEE VR 2026.\n' : 'I have experience with VR, Projection Mapping\nusing CAVE systems in Unity, and published\nresearch at IEEE VR 2026.\n',
       pt ? 'Ultimamente venho aprofundando meus estudos em:\n' : 'Lately I\'ve been deepening my studies in:\n',
     ];

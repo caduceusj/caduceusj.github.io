@@ -160,36 +160,10 @@
     JOS.sfx.play('start');
     scheduleBalloons();
   }
+  // No loading screen: the desktop opens straight away. The login screen only shows when logging off.
   function boot() {
-    const bootEl = $('#boot'), loginEl = $('#login');
-    const reduce = JOS.reduceMotion();
-    let done = false, phase = 'boot';
-    const timers = [];
-    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-    const toDesktop = () => {
-      if (done) return; done = true;
-      timers.forEach(clearTimeout);
-      JOS.store.sset('booted', true);
-      loginEl.classList.add('out'); bootEl && bootEl.classList.add('out');
-      ready();
-      setTimeout(() => { loginEl.hidden = true; if (bootEl) bootEl.remove(); }, 400);
-    };
-    const toLogin = () => {
-      if (done || phase !== 'boot') return; phase = 'login';
-      loginEl.hidden = false;
-      bootEl.classList.add('out');
-      setTimeout(() => bootEl.remove(), 400);
-      later(toDesktop, reduce ? 300 : 1700);
-    };
-    const bot = /bot|crawl|spider|slurp|facebookexternalhit|lighthouse|pagespeed|preview/i.test(navigator.userAgent);
-    if (JOS.store.sget('booted', false) || bot || /[?&]noboot\b/.test(location.search)) {
-      loginEl.hidden = true; bootEl.remove(); done = true; ready(); return;
-    }
-    later(toLogin, reduce ? 500 : 2300);
-    const skip = () => { if (phase === 'boot') toLogin(); else toDesktop(); };
-    document.addEventListener('keydown', function k(e) { if (done) { document.removeEventListener('keydown', k); return; } if (e.key !== 'Tab') skip(); });
-    bootEl.addEventListener('pointerdown', skip);
-    loginEl.addEventListener('pointerdown', skip);
+    $('#login').hidden = true;
+    ready();
   }
   function showLogin(after) {
     const loginEl = $('#login');
